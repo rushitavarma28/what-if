@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root{
+  --ink:#121A14; --burnt:#C85A1E; --amber:#E07B2E; --gold:#8FAE6B; --sand:#A9BC8C; --cream:#EFE7D7; --bronze:#65513B;
+  --accent:#E07B2E; --accent2:#C85A1E;
+}
+.theme-cosmic{ --accent:#8FAE6B; --accent2:#8a6a35; }
+.theme-circuit{ --accent:#E07B2E; --accent2:#C85A1E; }
+.theme-nature{ --accent:#8FAE6B; --accent2:#527a34; }
+.theme-empire{ --accent:#8FAE6B; --accent2:#C85A1E; }
+.theme-civic{ --accent:#E07B2E; --accent2:#7a4630; }
+.theme-fictional{ --accent:#8FAE6B; --accent2:#C85A1E; }
+.theme-personal{ --accent:#8FAE6B; --accent2:#C85A1E; }
+.theme-archival{ --accent:#E07B2E; --accent2:#C85A1E; }
+
+html{ scroll-behavior:smooth; }
+body{ background:var(--ink); color:var(--cream); font-family:'Cinzel', Georgia, 'Times New Roman', serif; }
+::selection{ background:#C85A1E; color:#EFE7D7; }
+::-webkit-scrollbar{ width:10px; height:10px; } ::-webkit-scrollbar-thumb{ background:#65513B; } ::-webkit-scrollbar-track{ background:#171614; }
+
+.display{ font-family:'Cinzel', Georgia, 'Times New Roman', serif; letter-spacing:.02em; }
+.smallcaps{ font-family:'Cinzel', Georgia, 'Times New Roman', serif; text-transform:uppercase; letter-spacing:.22em; font-size:11px; }
+.grain::after{ content:""; position:absolute; inset:0; pointer-events:none; opacity:.07; background-image:radial-gradient(rgba(143,174,107,.5) 1px, transparent 1px); background-size:3px 3px; }
+.hairline{ border-color:rgba(169,188,140,.22); }
+.panel{ background:linear-gradient(180deg,#212b21 0%,#1a231b 100%); border:1px solid rgba(169,188,140,.22); box-shadow:inset 0 1px 0 rgba(239,231,215,.08), 0 10px 24px rgba(0,0,0,.35); }
+.btn-gold{ background:linear-gradient(180deg,#E8913F 0%,#C85A1E 55%,#A84814 100%); color:#FFF3E2; border:1px solid rgba(255,214,170,.5); box-shadow:inset 0 1px 0 rgba(255,255,255,.35), 0 2px 6px rgba(0,0,0,.4); transition:.2s; }
+.btn-gold:hover{ filter:brightness(1.08); }
+.btn-ghost{ border:1px solid rgba(169,188,140,.45); color:#EFE7D7; transition:.2s; background:transparent; }
+.btn-ghost:hover{ border-color:#8FAE6B; background:rgba(143,174,107,.08); }
+input,select,textarea{ outline:none; } input:focus,select:focus,textarea:focus{ border-color:#E07B2E !important; box-shadow:0 0 0 1px #E07B2E; }
+.react-flow__node{ font-family:'Cinzel', Georgia, 'Times New Roman', serif; }
+.react-flow__controls{ background:#1d261e; border:1px solid rgba(169,188,140,.3); }
+.react-flow__controls button{ background:#1d261e; border-bottom:1px solid rgba(169,188,140,.25); fill:#EFE7D7; }
+@media (prefers-reduced-motion: reduce){ *{ animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+@keyframes pulseGold{ 0%,100%{ opacity:.55 } 50%{ opacity:1 } }
+.pulse-gold{ animation:pulseGold 2.6s ease-in-out infinite; }
+@keyframes drift{ from{ transform:translateY(0) } to{ transform:translateY(-14px) } }
+/* Shifting mismatched title letters: mostly still, with brief temporal
+   slips — a pixel sideways, a flicker — staggered per letter. */
+@keyframes lokiShift{
+  0%, 93%, 100%{ transform:translateX(0); }
+  94%{ transform:translateX(1px); }
+  95%{ transform:translateX(0); }
+}
+.loki-letter{ animation:lokiShift 11s ease-in-out infinite; will-change:transform; }
+@media (prefers-reduced-motion: reduce){ .loki-letter{ animation:none; } }
+
+/* Metallic lettering: a slow sheen travels across a fixed metal gradient.
+   The gradient itself does not move each frame — only background-position
+   drifts, which reads as light on metal rather than animation. */
+.metallic-letter{
+  -webkit-background-clip:text; background-clip:text; color:transparent !important;
+  background-size:220% 100%;
+  animation:metalSheen 9s ease-in-out infinite alternate;
+}
+.metal-cream{ background-image:linear-gradient(100deg,#8a7a5c 0%,#EFE7D7 32%,#FFFDF4 48%,#C9B892 62%,#7d6c4e 100%); }
+.metal-orange{ background-image:linear-gradient(100deg,#7a3c10 0%,#C85A1E 30%,#F3A65A 48%,#E07B2E 64%,#6d340c 100%); }
+.metal-green{ background-image:linear-gradient(100deg,#3d5527 0%,#6d8f4a 32%,#B9D29A 48%,#8FAE6B 64%,#33461f 100%); }
+.metallic-sheen{
+  background-image:linear-gradient(100deg,#9db488 0%,#EFE7D7 30%,#FFFDF4 47%,#E07B2E 63%,#9db488 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent; background-size:220% 100%;
+  animation:metalSheen 10s ease-in-out infinite alternate;
+}
+@keyframes metalSheen{ from{ background-position:0% 50%; } to{ background-position:90% 50%; } }
+@media (prefers-reduced-motion: reduce){ .metallic-letter,.metallic-sheen{ animation:none; } }
+
+/* Cinzel everywhere (font only — all colours stay as set above) */
+*, *::before, *::after{ font-family:'Cinzel', Georgia, 'Times New Roman', serif !important; }
+input, select, textarea, button{ font-family:'Cinzel', Georgia, 'Times New Roman', serif !important; }
