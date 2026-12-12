@@ -39,6 +39,8 @@ subject via a visual-director classifier. If an image API key is configured
 in future, generated art would plug into the same theme system; today the
 procedural canvas is the honest fallback and no fake generation is claimed.
 
+live demo- https://rushitavarma28.github.io/what-if/
+
 ## Data
 
 Everything persists in `localStorage` (`whatif-v1`). If a save throws, a
